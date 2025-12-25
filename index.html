@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHAIN [ENRAGED] - Complete Lore</title>
+    <style>
+        /* Advanced Global Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', monospace;
+            background-color: #000;
+            color: #ff0000;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Multi-Layer Parallax Background */
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 300%;
+            background: url('https://i.ytimg.com/vi/2Ll6uGeJMeA/maxresdefault.jpg') no-repeat center center/cover;
+            z-index: -3;
+            opacity: 0.7;
+            animation: parallax 180s linear infinite;
+        }
+
+        @keyframes parallax {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-33%); }
+        }
+
+        /* Blood Drip Effect */
+        .blood-drip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255,0,0,0.2), rgba(0,0,0,0));
+            z-index: -2;
+            animation: drip 10s ease-in-out infinite;
+        }
+
+        @keyframes drip {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Fog Overlay */
+        .fog-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: -1;
+            animation: fog 30s ease-in-out infinite alternate;
+        }
+
+        @keyframes fog {
+            0% { background-position: 0 0; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* Fade-in for Body */
+        body {
+            animation: fadeIn 4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Epic Intro Screen */
+        .intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 30;
+            animation: fadeAway 8s ease-in-out forwards;
+        }
+
+        @keyframes fadeAway {
+            0% { opacity: 1; }
+            60% { opacity: 1; }
+            100% { opacity: 0; pointer-events: none; }
+        }
+
+        .intro h1 {
+            font-size: 6em;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            animation: bloodGlow 2s infinite alternate, tremble 0.3s infinite;
+        }
+
+        @keyframes bloodGlow {
+            from { text-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000; }
+            to { text-shadow: 0 0 40px #ff0000, 0 0 60px #ff0000; }
+        }
+
+        @keyframes tremble {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(2px, -2px); }
+            50% { transform: translate(-2px, 2px); }
+            75% { transform: translate(2px, 2px); }
+            100% { transform: translate(-2px, -2px); }
+        }
+
+        /* Header with Enhanced Eyes */
+        header {
+            text-align: center;
+            padding: 200px 30px;
+            background: rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        .eyes {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 200px;
+        }
+
+        .eye {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #fff;
+            border-radius: 50%;
+            animation: blink 3s infinite;
+        }
+
+        .eye.left { left: 50px; }
+        .eye.right { right: 50px; }
+
+        .pupil {
+            width: 40px;
+            height: 40px;
+            background: #ff0000;
+            border-radius: 50%;
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            animation: scan 4s infinite alternate;
+        }
+
+        @keyframes blink {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.01); }
+        }
+
+        @keyframes scan {
+            from { transform: translate(-10px, -5px); }
+            to { transform: translate(10px, 5px); }
+        }
+
+        /* Lore Sections with Advanced Transitions */
+        section {
+            padding: 80px 40px;
+            margin: 40px auto;
+            max-width: 1200px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #ff0000;
+            border-radius: 20px;
+            opacity: 0;
+            transform: translateY(150px) rotate(-5deg);
+            transition: opacity 2s ease, transform 2s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0) rotate(0);
+        }
+
+        h2 {
+            color: #ff0000;
+            text-transform: uppercase;
+            font-size: 3em;
+            border-bottom: 4px solid #ff0000;
+            padding-bottom: 20px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        /* Enhanced Particles (Blood Drops) */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: #ff0000;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ff0000;
+            animation: bloodFall 20s linear infinite;
+        }
+
+        @keyframes bloodFall {
+            0% { transform: translateY(-100vh) scale(1); opacity: 1; }
+            100% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+        }
+
+        /* Translate Button */
+        #translate-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff0000;
+            color: #000;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 5px #000;
+            box-shadow: 0 0 10px #ff0000;
+            z-index: 40;
+        }
+    </style>
+</head>
+<body>
+    <!-- Parallax Background -->
+    <div class="parallax-bg"></div>
+
+    <!-- Blood Drip -->
+    <div class="blood-drip"></div>
+
+    <!-- Fog Layer -->
+    <div class="fog-layer"></div>
+
+    <!-- Particles -->
+    <div class="particles"></div>
+
+    <!-- Background Audio (Hidden YouTube Embed) -->
+    <iframe src="https://www.youtube.com/embed/DZulT3wpMcs?autoplay=1&loop=1&playlist=DZulT3wpMcs&mute=0" width="0" height="0" frameborder="0" allow="autoplay"></iframe>
+
+    <!-- Intro Screen -->
+    <div class="intro">
+        <h1 class="trans" data-en="CHAIN [ENRAGED] Lore" data-tr="CHAIN [ENRAGED] Lore">CHAIN [ENRAGED] Lore</h1>
+        <p class="trans" data-en="Unveil the Dark Secrets" data-tr="Karanlık Sırları Ortaya Çıkar">Unveil the Dark Secrets</p>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="eyes">
+            <div class="eye left"><div class="pupil"></div></div>
+            <div class="eye right"><div class="pupil"></div></div>
+        </div>
+        <h1 class="trans" data-en="The Complete Lore of CHAIN [ENRAGED]" data-tr="CHAIN [ENRAGED] Tam Lore'su">The Complete Lore of CHAIN [ENRAGED]</h1>
+        <p class="trans" data-en="Dive into the horrifying backstory and secrets of this Roblox horror legend." data-tr="Bu Roblox korku efsanesinin korkunç arka planına ve sırlarına dalın.">Dive into the horrifying backstory and secrets of this Roblox horror legend.</p>
+    </header>
+
+    <!-- Lore Sections -->
+    <section id="original-lore">
+        <h2 class="trans" data-en="Original Lore" data-tr="Orijinal Lore">Original Lore</h2>
+        <p class="trans" data-en="You were once a soldier, but after leaving the military, you found work as a private military contractor. You were good at what you did, and over the years, you gained a reputation for being one of the best in the business. That's why you weren't surprised when a wealthy corporation approached you with a high-stakes mission to neutralize a dangerous target. You were confident in your skills and experience, but you knew that you couldn't do it alone. So you hand-picked a team of skilled and hardened mercenaries to accompany you on the mission." data-tr="Bir zamanlar askerdiniz, ancak ordudan ayrıldıktan sonra özel askeri yüklenici olarak iş buldunuz. Yaptığınız işte iyiydiniz ve yıllar içinde sektördeki en iyilerden biri olarak ün kazandınız. Bu yüzden zengin bir şirketin tehlikeli bir hedefi etkisiz hale getirmek için yüksek riskli bir görevle size yaklaşmasına şaşırmadınız. Becerilerinize ve deneyiminize güveniyordunuz, ancak bunu yalnız yapamayacağınızı biliyordunuz. Bu yüzden göreve eşlik etmek için yetenekli ve sertleşmiş paralı askerlerden oluşan bir ekip seçtiniz.">You were once a soldier, but after leaving the military, you found work as a private military contractor. You were good at what you did, and over the years, you gained a reputation for being one of the best in the business. That's why you weren't surprised when a wealthy corporation approached you with a high-stakes mission to neutralize a dangerous target. You were confident in your skills and experience, but you knew that you couldn't do it alone. So you hand-picked a team of skilled and hardened mercenaries to accompany you on the mission.</p>
+        <p class="trans" data-en="The team was made up of people you had worked with before, and you trusted them implicitly. The mission began well, and you were making good progress towards your objective. But then, everything went wrong. Your team was ambushed by a mysterious and unknown group. At first, you thought it was just another group of mercenaries hired to protect the target, but then you realized that they were your own team. In the confusion and chaos of the attack, you were knocked unconscious, and when you woke up, you found yourself in a dirty and broken cabin. The people who had rescued you were all dead, and you quickly realized that you had been betrayed." data-tr="Ekip, daha önce birlikte çalıştığınız kişilerden oluşuyordu ve onlara tamamen güveniyordunuz. Görev iyi başladı ve amacınıza doğru iyi ilerleme kaydediyordunuz. Ama sonra her şey ters gitti. Ekibiniz gizemli ve bilinmeyen bir grup tarafından pusuya düşürüldü. İlk başta, hedefi korumak için kiralanmış başka bir paralı asker grubu olduğunu düşündünüz, ancak sonra onların kendi ekibiniz olduğunu fark ettiniz. Saldırının kargaşası ve kaosunda bayıldınız ve uyandığınızda kendinizi kirli ve kırık bir kulübede buldunuz. Sizi kurtaran kişiler hepsi ölmüştü ve çabucak ihanete uğradığınızı fark ettiniz.">The team was made up of people you had worked with before, and you trusted them implicitly. The mission began well, and you were making good progress towards your objective. But then, everything went wrong. Your team was ambushed by a mysterious and unknown group. At first, you thought it was just another group of mercenaries hired to protect the target, but then you realized that they were your own team. In the confusion and chaos of the attack, you were knocked unconscious, and when you woke up, you found yourself in a dirty and broken cabin. The people who had rescued you were all dead, and you quickly realized that you had been betrayed.</p>
+        <p class="trans" data-en="The details of what had happened were hazy and uncertain, but you knew that you had to get out of there. You stumbled outside, disoriented and desperate for help, and that's when you came across a nearby military base that had been recently attacked by 'IT.' The base was in shambles, and you found almost everyone dead. You began to piece together the events that led to this horrific massacre and discovered that the military base was actually a private military company, hired by the same corporation that had contracted you." data-tr="Ne olduğu detayları belirsiz ve bulanıkdı, ama oradan çıkmanız gerektiğini biliyordunuz. Dışarı tökezleyerek çıktınız, yönünüzü kaybetmiş ve yardım için umutsuzca, işte o zaman 'IT' tarafından son zamanlarda saldırıya uğramış yakındaki bir askeri üsse rastladınız. Üs harabeydi ve neredeyse herkesi ölü buldunuz. Bu korkunç katliama yol açan olayları bir araya getirmeye başladınız ve askeri üssün aslında sizi kiralayan aynı şirket tarafından kiralanmış özel bir askeri şirket olduğunu keşfettiniz.">The details of what had happened were hazy and uncertain, but you knew that you had to get out of there. You stumbled outside, disoriented and desperate for help, and that's when you came across a nearby military base that had been recently attacked by "IT." The base was in shambles, and you found almost everyone dead. You began to piece together the events that led to this horrific massacre and discovered that the military base was actually a private military company, hired by the same corporation that had contracted you.</p>
+        <p class="trans" data-en="Their mission was to neutralize 'IT,' who had been causing havoc and destruction in the surrounding area. 'IT' was a cursed individual, forced into the labor of 'THEM.' You didn't know what that meant, but you knew that 'IT' was dangerous and that you had to stop them, almost being impossible due to the amount of power and sheer damage they could do. Using one chainsaw, being able to wipe an entire military base, clean. As you wandered throughout the base, desperately searching for a way to contact the outside world and get help, you realized that your own mission may have been part of a larger, more sinister scheme." data-tr="Onların görevi, çevre bölgede kaos ve yıkım yaratan 'IT'i etkisiz hale getirmekti. 'IT', 'THEM'in emeğine zorlanan lanetli bir bireydi. Bunun ne anlama geldiğini bilmiyordunuz, ama 'IT'in tehlikeli olduğunu ve onları durdurmanız gerektiğini biliyordunuz, sahip oldukları güç miktarı ve saf hasar nedeniyle neredeyse imkansızdı. Bir testere kullanarak, bütün bir askeri üssü temizleyebilmek. Üs boyunca dolaşırken, dış dünyayla iletişim kurmak ve yardım almak için umutsuzca bir yol ararken, kendi görevinizin daha büyük, daha uğursuz bir planın parçası olabileceğini fark ettiniz.">Their mission was to neutralize "IT," who had been causing havoc and destruction in the surrounding area. "IT" was a cursed individual, forced into the labor of "THEM." You didn't know what that meant, but you knew that "IT" was dangerous and that you had to stop them, almost being impossible due to the amount of power and sheer damage they could do. Using one chainsaw, being able to wipe an entire military base, clean. As you wandered throughout the base, desperately searching for a way to contact the outside world and get help, you realized that your own mission may have been part of a larger, more sinister scheme.</p>
+        <p class="trans" data-en="You were starting to connect the dots and realized that the corporation you were working for might not have had your best interests at heart. As you struggled to restore power to the generators and regain access to the towers and radios, you were met with increasingly violent resistance from 'IT.' It was clear that 'IT' was not going to let you leave the base alive. Despite your skills and experience, you were eventually overwhelmed and mortally wounded. As you slipped away from your life, you left behind a legacy of horror, a life, passed down to another soul." data-tr="Noktaları birleştirmeye başlıyordunuz ve çalıştığınız şirketin sizin en iyi çıkarlarınızı gözetmediğini fark ettiniz. Jeneratörlere gücü geri getirmek ve kulelere ve radyolara erişimi yeniden kazanmak için uğraşırken, 'IT'ten giderek artan şiddetli direnişle karşılaştınız. 'IT'in sizi üsten canlı bırakmayacağı açıktı. Becerilerinize ve deneyiminize rağmen, sonunda ezildiniz ve ölümcül yaralandınız. Hayatınızdan kayarken, arkasında bir korku mirası bıraktınız, bir hayat, başka bir ruha geçti.">You were starting to connect the dots and realized that the corporation you were working for might not have had your best interests at heart. As you struggled to restore power to the generators and regain access to the towers and radios, you were met with increasingly violent resistance from "IT." It was clear that "IT" was not going to let you leave the base alive. Despite your skills and experience, you were eventually overwhelmed and mortally wounded. As you slipped away from your life, you left behind a legacy of horror, a life, passed down to another soul.</p>
+    </section>
+
+    <section id="the-mask">
+        <h2 class="trans" data-en="The Mask" data-tr="Maske">The Mask</h2>
+        <p class="trans" data-en="It's what makes CHAIN himself, the mask has existed over eons, being cursed and being put on sinners. The human inside the masks possession is still alive, feeling everything, and seeing everything. The mask picks up experience from eons of people being cursed, taking fighting experience, iq, resistance, willpower, and the desire to kill. The mask was handy-work from the devil, being brought upon the Earth that a cult has guarded it for centuries. The mask itself grants near immortality, inhumane strength, speed, agility, dexterity, and more. The weapons that the mask uses is brought upon what the sinner does on a daily basis. 'CHAIN' being an insane lumberjack mass murderer that favors in killing his victims with a chainsaw. Now being manifested into what he is now. It is physically impossible to kill him, unless you use something sacred. It will only fuel his anger if you even attempt to do offense." data-tr="CHAIN'i kendisi yapan şeydir, maske çağlar boyunca var olmuştur, lanetli olup günahkarlara takılır. Maskenin içindeki insan hala hayattadır, her şeyi hisseder ve görür. Maske, lanetlenen insanlardan çağlar boyunca deneyim alır, dövüş deneyimi, zekâ, direnç, irade gücü ve öldürme arzusu alır. Maske, şeytanın el işidir, bir tarikatın yüzyıllardır koruduğu Yeryüzü'ne getirilmiştir. Maske kendisi neredeyse ölümsüzlük, insanlık dışı güç, hız, çeviklik, el becerisi ve daha fazlasını verir. Maskenin kullandığı silahlar, günahkarın günlük yaptığı şeye göre getirilir. 'CHAIN' kurbanlarını testereyle öldürmeyi seven deli bir oduncu seri katilidir. Şimdi olduğu şeye tezahür etmiştir. Onu öldürmek fiziksel olarak imkansızdır, kutsal bir şey kullanmadığınız sürece. Saldırı girişiminde bulunursanız sadece öfkesini besler.">It's what makes CHAIN himself, the mask has existed over eons, being cursed and being put on sinners. The human inside the masks possession is still alive, feeling everything, and seeing everything. The mask picks up experience from eons of people being cursed, taking fighting experience, iq, resistance, willpower, and the desire to kill. The mask was handy-work from the devil, being brought upon the Earth that a cult has guarded it for centuries. The mask itself grants near immortality, inhumane strength, speed, agility, dexterity, and more. The weapons that the mask uses is brought upon what the sinner does on a daily basis. "CHAIN" being an insane lumberjack mass murderer that favors in killing his victims with a chainsaw. Now being manifested into what he is now. It is physically impossible to kill him, unless you use something sacred. It will only fuel his anger if you even attempt to do offense.</p>
+    </section>
+
+    <section id="the-juggernaut">
+        <h2 class="trans" data-en="The 'Juggernaut'" data-tr="'Juggernaut'">The "Juggernaut"</h2>
+        <p class="trans" data-en="Codename - 'MONOLITH'" data-tr="Kod Adı - 'MONOLITH'">Codename - "MONOLITH"</p>
+        <p class="trans" data-en="MONOLITH Operatives are handpicked by ███████. These operatives are stationed at Site - ██████. Each operative undergoes rigorous training and implanted with performance-enhancing equipment and augmentations that only 1/75 soldiers survive. While these augmentations made exoskeletal systems compatible with the user's neural system, the consequences following neural degeneration and nervous system cancers made survivability extremely difficult. The soldiers that do survive these augmentations are able to be equipped with the GOLIATH 'Ground Operations and Logistics Infantry Assault Tactical Harness' These suits were strictly produced to balance the playing field with anomalies that possessed otherworldly properties. The cutting-edge materials with integrated armor plating, reinforced joints and advanced servo motors made the users wielding these suits extremely dangerous." data-tr="MONOLITH Operatörleri ███████ tarafından el ile seçilir. Bu operatörler Site - ██████'da konuşlandırılır. Her operatör, sadece 1/75 askerin hayatta kaldığı performans artırıcı ekipman ve geliştirmelerle implante edilir ve yoğun eğitimden geçer. Bu geliştirmeler exoskeletal sistemleri kullanıcının nöral sistemiyle uyumlu hale getirirken, nöral dejenerasyon ve sinir sistemi kanserleri izleyen sonuçlar hayatta kalmayı son derece zorlaştırır. Bu geliştirmelerden hayatta kalan askerler, GOLIATH 'Yer Operasyonları ve Lojistik Piyade Saldırı Taktik Kuşamı' ile donatılabilir. Bu kıyafetler, diğer dünyevi özelliklere sahip anomalilerle oyun alanını dengelemek için sıkı bir şekilde üretilmiştir. Entegre zırh kaplama, güçlendirilmiş eklemler ve ileri servo motorlu son teknoloji malzemeler, bu kıyafetleri kullanan kullanıcıları son derece tehlikeli hale getirir.">MONOLITH Operatives are handpicked by ███████. These operatives are stationed at Site - ██████. Each operative undergoes rigorous training and implanted with performance-enhancing equipment and augmentations that only 1/75 soldiers survive. While these augmentations made exoskeletal systems compatible with the user's neural system, the consequences following neural degeneration and nervous system cancers made survivability extremely difficult. The soldiers that do survive these augmentations are able to be equipped with the GOLIATH "Ground Operations and Logistics Infantry Assault Tactical Harness" These suits were strictly produced to balance the playing field with anomalies that possessed otherworldly properties. The cutting-edge materials with integrated armor plating, reinforced joints and advanced servo motors made the users wielding these suits extremely dangerous.</p>
+        <p class="trans" data-en="NOTE: THIS PART IS STRICTLY SURVIVAL LORE." data-tr="NOT: BU BÖLÜM KESİNLİKLE HAYATTA KALMA LORE'SUDUR.">NOTE: THIS PART IS STRICTLY SURVIVAL LORE.</p>
+    </section>
+
+    <section id="project-aegisline">
+        <h2 class="trans" data-en="Project AEGISLINE" data-tr="Project AEGISLINE">Project AEGISLINE</h2>
+        <p class="trans" data-en="Early containment efforts against ANOMALY-██████ (also referred to as 'IT, or 'CHAIN') relied heavily on TIER-1 operators shielded in nothing more than basic ceramic and steel armor combined with extensive training to human limits, were utterly ineffective against ANOMALY-██████. Their weapons failed, their protection meant little, and casualty rates soared with survivability plummeting to a mere 14%. with containment efforts proving ineffective. Project AEGISLINE was thus born as a joint project between ██████ and ██████ ██████ ███. The project was sought out to bypass the defensive paradigm entirely. Instead of shielding soldiers with more ceramic or steel, it proposed reinforcing the soldiers themselves, chemically, neurologically, and metabolically. It proposed to use stimulants engineered to manipulate the three key systems; strength, endurance, and vitality. The development of stimulants was jumpstarted in █████, ██████, at an extremely classified laboratory concealed beneath the disguise of a pharmaceutical research facility. Initiated in the year 20██, the program rapidly progressed from simple chemical synthesis to extensive animal testing. Early trials on primates and suits revealed promising performance enhancements but were diminished by severe side effects, including rapid neural degradation, muscular hemorrhaging, and metabolic collapse. Human trials commenced under strict secrecy and with little regard for ethics. Rather than recruiting willing volunteers, individuals who were unlikely to be searched for; homeless populations, undocumented persons, and others on society's fringes. These people were often kidnapped using deceptive tactics, including bait operations disguised as job offers or medical aid. Once in custody, they were subjected to the stimulants without proper consent or care. Many suffered severe physical and mental side effects, and a significant number never survived the trials. The program's ruthless approach reflected the desperation to find any advantage against ANOMALY-██████, regardless of the human cost. Given the stakes, the loss of life was deemed an unfortunate but necessary sacrifice to prevent even more casualties should ANOMALY-██████ remain uncontained." data-tr="ANOMALY-██████ (aynı zamanda 'IT' veya 'CHAIN' olarak da anılır) karşı erken muhafaza çabaları, temel seramik ve çelik zırhla korunan TIER-1 operatörlerine büyük ölçüde dayanıyordu, insan sınırlarına kadar kapsamlı eğitimle birleştiğinde ANOMALY-██████ karşı tamamen etkisizdi. Silahları başarısız oldu, korumaları az anlam ifade etti ve kayıp oranları yükseldi, hayatta kalma oranı sadece %14'e düştü. Muhafaza çabaları etkisiz olduğunu kanıtladı. Project AEGISLINE böylece ██████ ve ██████ ██████ ███ arasında ortak bir proje olarak doğdu. Proje, savunma paradigmasını tamamen baypas etmeyi amaçladı. Askerleri daha fazla seramik veya çelikle korumak yerine, askerleri kendilerini kimyasal, nörolojik ve metabolik olarak güçlendirmeyi önerdi. Üç ana sistemi manipüle etmek için tasarlanmış uyarıcıları kullanmayı önerdi; güç, dayanıklılık ve canlılık. Uyarıcıların geliştirilmesi █████, ██████'da, ilaç araştırması tesisi kılığı altında gizlenmiş son derece gizli bir laboratuvarda hızlandı. 20██ yılında başlatılan program, basit kimyasal sentezden kapsamlı hayvan testlerine hızla ilerledi. Primatlar ve kıyafetler üzerindeki erken denemeler umut verici performans geliştirmeleri ortaya koydu ancak hızlı nöral bozulma, kas kanaması ve metabolik çöküş dahil ciddi yan etkilerle azaldı. İnsan denemeleri sıkı gizlilik altında ve etik konusunda az dikkate alınarak başladı. Gönüllü gönüllüler işe almak yerine, aranması muhtemel olmayan bireyler; evsiz nüfus, belgelenmemiş kişiler ve toplumun kenarındaki diğerleri. Bu insanlar genellikle iş teklifleri veya tıbbi yardım kılığı altında tuzak operasyonları kullanarak kaçırıldı. Gözaltına alındıktan sonra, uygun rıza veya bakım olmadan uyarıcılara maruz bırakıldılar. Birçoğu ciddi fiziksel ve zihinsel yan etkiler yaşadı ve önemli sayıda denemelerden sağ çıkmadı. Programın acımasız yaklaşımı, ANOMALY-██████ karşı herhangi bir avantaj bulma çaresizliğini yansıtıyordu, insan maliyetine bakılmaksızın. Bahisler göz önüne alındığında, hayat kaybı, ANOMALY-██████ muhafaza edilmezse daha fazla kayıptan kaçınmak için talihsiz ama gerekli bir fedakarlık olarak görüldü.">Early containment efforts against ANOMALY-██████ (also referred to as "IT, or "CHAIN") relied heavily on TIER-1 operators shielded in nothing more than basic ceramic and steel armor combined with extensive training to human limits, were utterly ineffective against ANOMALY-██████. Their weapons failed, their protection meant little, and casualty rates soared with survivability plummeting to a mere 14%. with containment efforts proving ineffective. Project AEGISLINE was thus born as a joint project between ██████ and ██████ ██████ ███. The project was sought out to bypass the defensive paradigm entirely. Instead of shielding soldiers with more ceramic or steel, it proposed reinforcing the soldiers themselves, chemically, neurologically, and metabolically. It proposed to use stimulants engineered to manipulate the three key systems; strength, endurance, and vitality. The development of stimulants was jumpstarted in █████, ██████, at an extremely classified laboratory concealed beneath the disguise of a pharmaceutical research facility. Initiated in the year 20██, the program rapidly progressed from simple chemical synthesis to extensive animal testing. Early trials on primates and suits revealed promising performance enhancements but were diminished by severe side effects, including rapid neural degradation, muscular hemorrhaging, and metabolic collapse. Human trials commenced under strict secrecy and with little regard for ethics. Rather than recruiting willing volunteers, individuals who were unlikely to be searched for; homeless populations, undocumented persons, and others on society's fringes. These people were often kidnapped using deceptive tactics, including bait operations disguised as job offers or medical aid. Once in custody, they were subjected to the stimulants without proper consent or care. Many suffered severe physical and mental side effects, and a significant number never survived the trials. The program's ruthless approach reflected the desperation to find any advantage against ANOMALY-██████, regardless of the human cost. Given the stakes, the loss of life was deemed an unfortunate but necessary sacrifice to prevent even more casualties should ANOMALY-██████ remain uncontained.</p>
+    </section>
+
+    <section id="the-triad">
+        <h2 class="trans" data-en="THE TRIAD" data-tr="TRIAD">THE TRIAD</h2>
+        <p class="trans" data-en="Following these grueling trials, research efforts concentrated on synthesizing and refining three primary stimulants, each designed with a specific physiological system critical to enhancing performance: MYOSTAT-R17, COAGULIN-P2, and ANOXYLIN-I3. MYOSTAT-R17 operates by chemically bypassing the brain's natural limit on muscle utilization, effectively allowing the user to access nearly 100% of their muscle fibers during exertion. This granted a dramatic surge in raw strength and power output, far beyond natural human limits, in controlled trials, subjects injected with this compound demonstrated the ability to deliver punches, kicks, throws, and a variety of grappling maneuvers; such as joint locks and choke holds at a force exceeding 2,000 PSI. Sufficient to shatter bones, dislocate joints, and inflict severe blunt trauma. During one trial involving striking, Subject-█████ was forced to deliver full-power punches and kicks against a restrained peer, each blow exceeded 2,000 psi of force, immediately causing catastrophic skeletal trauma. The victim sustained multiple fractures to the mandible and maxilla, bilateral rib fractures, and depressed skull features leading to extreme internal hemorrhaging. The blunt force trauma caused rapid swelling and severe brain injury. Despite emergency intervention, the victim succumbed to the injuries within 30 minutes. During another trial, Subject-█████ was compelled to apply a triangle choke with maximum strength on a restrained peer, the force generated from it was sufficient to not only compress the carotid arteries but also hyperextend and fracture the cervical vertebrae, causing catastrophic, irreversible damage to the spinal cord. The victim suffered immediate quadriplegia and respiratory failure, resulting in death within minutes. While MYOSTAT-R17 provided unnatural strength and power, the physical toll was severe and unavoidable. Muscles activated at near-total capacity generated immense force, capable of fracturing bones and severely straining tendons and ligaments. The formula provided limited protection to connective tissues, but repeated or prolonged use often resulted in painful injuries, ranging from extreme muscle tears to joint dislocations, recovery was possible but required extensive medical care and long rehabilitation. COAGULIN-P2 is a powerful hemostatic agent designed to drastically accelerate the body's natural blood clotting process and stimulate rapid tissue regeneration. Upon administration, it triggers an immediate cascade of coagulation effects, drastically reducing bleeding time even from major vascular injuries. The compound stabilizes vessels, reinforces capillary walls, and rapidly increases tissue patch response, flooding injury sites with increased amounts of REG family proteins and fibroblasts. Conventional wounds that take hours to stabilize are held together in moments, stabilizing the user in minutes, compared to the complicated, intricate process of standard medical intervention. The process is fast, but comes at a cost; burning pain, clot occlusion, and scar tissue that forms too rapidly. Internal damage is sealed too quickly, sealing infection or tearing newly formed tissue when the body inevitably moves." data-tr="Bu yorucu denemeleri takiben, araştırma çabaları üç ana uyarıcıyı sentezleme ve rafine etme üzerine yoğunlaştı, her biri performansı artırmak için kritik belirli bir fizyolojik sistemle tasarlandı: MYOSTAT-R17, COAGULIN-P2 ve ANOXYLIN-I3. MYOSTAT-R17, beyinin kas kullanımındaki doğal sınırını kimyasal olarak baypas ederek çalışır, kullanıcıya efor sırasında kas liflerinin neredeyse %100'üne erişim sağlar. Bu, doğal insan sınırlarının çok ötesinde ham güç ve güç çıkışında dramatik bir artış sağlar, kontrollü denemelerde, bu bileşikle enjekte edilen denekler yumruk, tekme, fırlatma ve çeşitli kavrama manevraları; eklem kilitleri ve boğaz tutuşları gibi 2.000 PSI'ı aşan bir kuvvetle sunma yeteneğini gösterdi. Kemikleri kırmak, eklemleri çıkarmak ve ciddi künt travma inflikte etmek için yeterlidir. Vuruş içeren bir denemede, Subject-█████ kısıtlı bir akranına tam güç yumruk ve tekmeler vermek zorunda bırakıldı, her darbe 2.000 psi kuvveti aştı, hemen felaket iskelet travmasına neden oldu. Kurban mandibula ve maksillada birden fazla kırık, bilateral kaburga kırıkları ve aşırı iç kanamaya yol açan depresif kafatası özelliklerini sürdürdü. Künt kuvvet travması hızlı şişme ve ciddi beyin yaralanmasına neden oldu. Acil müdahaleye rağmen, kurban yaralanmalara 30 dakika içinde yenik düştü. Başka bir denemede, Subject-█████ kısıtlı bir akranına maksimum güçle üçgen boğaz uygulamaya zorlandı, ondan üretilen kuvvet sadece karotis arterlerini sıkıştırmakla kalmayıp servikal vertebraları hiperuzatmak ve kırmak için yeterliydi, omuriliğe felaket, geri dönüşümsüz hasara neden oldu. Kurban hemen kuadripleji ve solunum yetmezliği yaşadı, dakikalar içinde ölümle sonuçlandı. MYOSTAT-R17 doğal olmayan güç ve güç sağlarken, fiziksel bedel ciddi ve kaçınılmazdı. Neredeyse tam kapasitede aktive edilen kaslar muazzam kuvvet üretir, kemikleri kırabilir ve tendon ve ligamentleri ciddi şekilde zorlayabilir. Formül bağ dokularına sınırlı koruma sağlar, ancak tekrarlanan veya uzatılmış kullanım sıklıkla aşırı kas yırtıklarından eklem çıkıklarına kadar acı verici yaralanmalara yol açar, iyileşme mümkündür ancak kapsamlı tıbbi bakım ve uzun rehabilitasyon gerektirir. COAGULIN-P2, vücudun doğal kan pıhtılaşma sürecini drastik olarak hızlandırmak ve hızlı doku yenilenmesini teşvik etmek için tasarlanmış güçlü bir hemostatik ajandır. Uygulama üzerine, pıhtılaşma etkilerinin anında kaskadını tetikler, büyük vasküler yaralanmalardan bile kanama süresini drastik olarak azaltır. Bileşik damarları stabilize eder, kapiler duvarları güçlendirir ve doku yama yanıtını hızla artırır, yaralanma yerlerini artırılmış REG ailesi proteinleri ve fibroblastlarla doldurur. Saatler süren geleneksel yaralar anlarda bir arada tutulur, kullanıcıyı dakikalar içinde stabilize eder, standart tıbbi müdahalenin karmaşık, karmaşık sürecine kıyasla. Süreç hızlıdır, ancak bir maliyeti vardır; yanma ağrısı, pıhtı tıkanıklığı ve çok hızlı oluşan yara dokusu. İç hasar çok hızlı mühürlenir, enfeksiyonu mühürler veya vücut kaçınılmaz olarak hareket ettiğinde yeni oluşan dokuyu yırtar.">Following these grueling trials, research efforts concentrated on synthesizing and refining three primary stimulants, each designed with a specific physiological system critical to enhancing performance: MYOSTAT-R17, COAGULIN-P2, and ANOXYLIN-I3. MYOSTAT-R17 operates by chemically bypassing the brain's natural limit on muscle utilization, effectively allowing the user to access nearly 100% of their muscle fibers during exertion. This granted a dramatic surge in raw strength and power output, far beyond natural human limits, in controlled trials, subjects injected with this compound demonstrated the ability to deliver punches, kicks, throws, and a variety of grappling maneuvers; such as joint locks and choke holds at a force exceeding 2,000 PSI. Sufficient to shatter bones, dislocate joints, and inflict severe blunt trauma. During one trial involving striking, Subject-█████ was forced to deliver full-power punches and kicks against a restrained peer, each blow exceeded 2,000 psi of force, immediately causing catastrophic skeletal trauma. The victim sustained multiple fractures to the mandible and maxilla, bilateral rib fractures, and depressed skull features leading to extreme internal hemorrhaging. The blunt force trauma caused rapid swelling and severe brain injury. Despite emergency intervention, the victim succumbed to the injuries within 30 minutes. During another trial, Subject-█████ was compelled to apply a triangle choke with maximum strength on a restrained peer, the force generated from it was sufficient to not only compress the carotid arteries but also hyperextend and fracture the cervical vertebrae, causing catastrophic, irreversible damage to the spinal cord. The victim suffered immediate quadriplegia and respiratory failure, resulting in death within minutes. While MYOSTAT-R17 provided unnatural strength and power, the physical toll was severe and unavoidable. Muscles activated at near-total capacity generated immense force, capable of fracturing bones and severely straining tendons and ligaments. The formula provided limited protection to connective tissues, but repeated or prolonged use often resulted in painful injuries, ranging from extreme muscle tears to joint dislocations, recovery was possible but required extensive medical care and long rehabilitation. COAGULIN-P2 is a powerful hemostatic agent designed to drastically accelerate the body's natural blood clotting process and stimulate rapid tissue regeneration. Upon administration, it triggers an immediate cascade of coagulation effects, drastically reducing bleeding time even from major vascular injuries. The compound stabilizes vessels, reinforces capillary walls, and rapidly increases tissue patch response, flooding injury sites with increased amounts of REG family proteins and fibroblasts. Conventional wounds that take hours to stabilize are held together in moments, stabilizing the user in minutes, compared to the complicated, intricate process of standard medical intervention. The process is fast, but comes at a cost; burning pain, clot occlusion, and scar tissue that forms too rapidly. Internal damage is sealed too quickly, sealing infection or tearing newly formed tissue when the body inevitably moves.</p>
+        <p class="trans" data-en="In some of the first trials, Subject-███ was restrained to a platform and administered a complete dose of COAGULIN-P2, the subject was then shot three times in the torso using a Designated Marksman Rifle chambered in 7.62x51mm NATO. One round shattered a rib and tore through the pulmonary vein, a wound that would typically kill a human in minutes. The other round shattered the right clavicle and partially collapsed the upper lobe of the right lung, sending bone fragments into the surrounding tissue, and internal bleeding beginning almost immediately after. The last round, hit the lower abdomen rupturing the small intestine and marring the abdominal aorta. Despite sustaining three lethal wounds, Subject-███ survived beyond the usual amount of time it would take for a typical human to die. For a full ten days, Subject-███ remained alive, but overblown by infection, fever and organ dysfunction, but kept stable through additional medical intervention." data-tr="İlk denemelerden bazılarında, Subject-███ bir platforma kısıtlandı ve tam bir doz COAGULIN-P2 uygulandı, denek daha sonra 7.62x51mm NATO odacıklı Designated Marksman Rifle kullanarak gövdesine üç kez ateş edildi. Bir mermi bir kaburgayı parçaladı ve pulmoner veni yırtı, tipik olarak bir insanı dakikalar içinde öldürecek bir yara. Diğer mermi sağ klavikulayı parçaladı ve sağ akciğerin üst lobunu kısmen çökertti, kemik parçalarını çevre dokuya gönderdi ve iç kanama neredeyse hemen başladı. Son mermi, alt karına çarptı, ince bağırsağı yırtıp abdominal aortayı yaraladı. Üç ölümcül yara sürdürmesine rağmen, Subject-███ tipik bir insanın ölmesi için gereken sürenin ötesinde hayatta kaldı. Tam on gün boyunca, Subject-███ hayatta kaldı, ancak enfeksiyon, ateş ve organ disfonksiyonu tarafından abartıldı, ancak ek tıbbi müdahale ile stabil tutuldu.">In some of the first trials, Subject-███ was restrained to a platform and administered a complete dose of COAGULIN-P2, the subject was then shot three times in the torso using a Designated Marksman Rifle chambered in 7.62x51mm NATO. One round shattered a rib and tore through the pulmonary vein, a wound that would typically kill a human in minutes. The other round shattered the right clavicle and partially collapsed the upper lobe of the right lung, sending bone fragments into the surrounding tissue, and internal bleeding beginning almost immediately after. The last round, hit the lower abdomen rupturing the small intestine and marring the abdominal aorta. Despite sustaining three lethal wounds, Subject-███ survived beyond the usual amount of time it would take for a typical human to die. For a full ten days, Subject-███ remained alive, but overblown by infection, fever and organ dysfunction, but kept stable through additional medical intervention.</p>
+        <p class="trans" data-en="ANOXYLIN-I3 is a potent stimulant developed to drastically enhance endurance, muscular efficiency, and fatigue resistance under extreme combat conditions. Unlike conventional stimulants, it does not simply inject adrenaline, it acts on mitochondrial density, ATP recycling, and oxygen utilization. Upon injection, it triggers a cascade of metabolic processes, pushing the body's aerobic thresholds beyond natural human capability, even compared to a human under extreme stress. Within seconds, it accelerates heart rate, accelerates respiratory output, and impedes lactic acid formation. Trials demonstrated that ANOXYLIN-I3 allowed subjects to sprint at full speed for over 11 minutes without collapse, maintain elevated heart rates exceeding 200 BPM for over an hour, and carry loads above their body weight while doing so. But the cost is brutal, causing rhabdomyolysis, severe dehydration, cardiac arrhythmias, and disorientation." data-tr="ANOXYLIN-I3, aşırı savaş koşullarında dayanıklılığı, kas verimliliğini ve yorgunluk direncini drastik olarak artırmak için geliştirilmiş güçlü bir uyarıcıdır. Geleneksel uyarıcılardan farklı olarak, sadece adrenalin enjekte etmez, mitokondri yoğunluğu, ATP geri dönüşümü ve oksijen kullanımına etki eder. Enjeksiyon üzerine, metabolik süreçlerin kaskadını tetikler, vücudun aerobik eşiklerini doğal insan yeteneğinin ötesine iter, aşırı stres altındaki bir insana kıyasla bile. Saniyeler içinde kalp atışını hızlandırır, solunum çıktısını hızlandırır ve laktik asit oluşumunu engeller. Denemeler, ANOXYLIN-I3'ün deneklerin tam hızda 11 dakikadan fazla sprint yapmasına izin verdiğini, 200 BPM'ı aşan yükseltilmiş kalp atışlarını bir saatten fazla sürdürmesine ve vücut ağırlığının üstünde yükler taşımasına izin verdiğini gösterdi. Ama maliyet acımasızdır, rabdomiyoliz, ciddi dehidrasyon, kardiyak aritmiler ve yön kaybına neden olur.">ANOXYLIN-I3 is a potent stimulant developed to drastically enhance endurance, muscular efficiency, and fatigue resistance under extreme combat conditions. Unlike conventional stimulants, it does not simply inject adrenaline, it acts on mitochondrial density, ATP recycling, and oxygen utilization. Upon injection, it triggers a cascade of metabolic processes, pushing the body's aerobic thresholds beyond natural human capability, even compared to a human under extreme stress. Within seconds, it accelerates heart rate, accelerates respiratory output, and impedes lactic acid formation. Trials demonstrated that ANOXYLIN-I3 allowed subjects to sprint at full speed for over 11 minutes without collapse, maintain elevated heart rates exceeding 200 BPM for over an hour, and carry loads above their body weight while doing so. But the cost is brutal, causing rhabdomyolysis, severe dehydration, cardiac arrhythmias, and disorientation.</p>
+        <p class="trans" data-en="In one particular trial, Subject-███ was ordered to repeatedly ascend a 20-foot rope, while carrying a 65kg weighted harness, after his fifth ascent, the subject's Achilles tendon ruptured, but he continued to climb using upper body strength alone. His arms sustained severe microfractures and muscular tearing, but the ANOYLIN-R7's override of pain and fatigue allowed him to continue until his heart failed from ventricular overload." data-tr="Belirli bir denemede, Subject-███ 65kg ağırlıklı kuşam taşırken 20 ayak ipi tekrar tekrar tırmanmaya emredildi, beşinci tırmanışından sonra deneğin Aşil tendonu yırtıldı, ancak üst vücut gücüyle yalnız tırmanmaya devam etti. Kolları ciddi mikro kırıklar ve kas yırtılması sürdürdü, ancak ANOYLIN-R7'nin ağrı ve yorgunluğu geçersiz kılması, ventriküler aşırı yükten kalbi başarısız olana kadar devam etmesine izin verdi.">In one particular trial, Subject-███ was ordered to repeatedly ascend a 20-foot rope, while carrying a 65kg weighted harness, after his fifth ascent, the subject's Achilles tendon ruptured, but he continued to climb using upper body strength alone. His arms sustained severe microfractures and muscular tearing, but the ANOYLIN-R7's override of pain and fatigue allowed him to continue until his heart failed from ventricular overload.</p>
+    </section>
+
+    <section id="project-aegisline-results">
+        <h2 class="trans" data-en="Project AEGISLINE Results" data-tr="Project AEGISLINE Sonuçları">Project AEGISLINE Results</h2>
+        <p class="trans" data-en="The extreme results of Project AEGISLINE's trials proved both successful and a failure. On paper, the stimulants delivered what was promised; soldiers that could strike harder, bleed slower, and push through exhaustion far beyond human norms. When the stimulants were applied in field operations, containing ANOMALY-██████ demonstrated impressive performance compared to prior missions. Survivability rates shot up from 14% to 37%, a dramatic improvement that brought precious time and pushed back ANOMALY-██████ in several incidents. The success was short-lived though, operators rarely lasted more than a few missions. Despite surviving engagements, many were rendered permanently disabled due to muscular trauma, circulatory issues, or neurological damage brought by overexertion and the stimulants' intense drawbacks. Some suffered complete organ collapse within days of withdrawal, and others needed constant medical support to thrive. Even minor deployments left operators needing extensive recovery, often longer than the mission themselves. Fielding AEGISLINE-enhanced operators became logistically unstable. The treatments were expensive to produce, required extreme handling protocols, and their short-term effectiveness was not complimented by the long-term degradation of the soldier. Every enhanced operator was a high-value asset burning out faster than when replacements could be made. What began as a research breakthrough quickly became a weak link. It became clear that the stimulant-based approach could not scale to meet containment demands, but higher command desperately needed a reliable replacement. This demand became the foundation for the MONOLITH program." data-tr="Project AEGISLINE denemelerinin aşırı sonuçları hem başarılı hem de başarısız olduğunu kanıtladı. Kağıt üstünde, uyarıcılar vaat edileni verdi; daha sert vurabilen, daha yavaş kanayan ve yorgunluğu insan normlarının çok ötesinde iten askerler. Uyarıcılar saha operasyonlarında uygulandığında, ANOMALY-██████ muhafazası önceki görevlere kıyasla etkileyici performans gösterdi. Hayatta kalma oranları %14'ten %37'ye fırladı, değerli zaman getiren ve birkaç olayda ANOMALY-██████'yi geri iten dramatik bir iyileşme. Başarı kısa sürdü ancak, operatörler nadiren birkaç görevden fazla dayandı. Karşılaşmalardan hayatta kalmalarına rağmen, birçok aşırı efor ve uyarıcıların yoğun dezavantajları nedeniyle kas travması, dolaşım sorunları veya nörolojik hasar nedeniyle kalıcı olarak sakatlandı. Bazıları çekilmeden günler içinde tam organ çöküşü yaşadı ve diğerleri gelişmek için sürekli tıbbi desteğe ihtiyaç duydu. Hatta küçük konuşlandırmalar operatörleri kapsamlı iyileşmeye ihtiyaç bıraktı, sıklıkla görevlerin kendisinden daha uzun. AEGISLINE geliştirilmiş operatörleri sahaya sürmek lojistik olarak kararsız hale geldi. Tedaviler üretmek pahalıydı, aşırı kullanım protokolleri gerektiriyordu ve kısa vadeli etkinlikleri askerin uzun vadeli bozulmasıyla tamamlanmadı. Her geliştirilmiş operatör, yedekler yapılabileceğinden daha hızlı yanan yüksek değerli bir varlıktı. Araştırma atılımı olarak başlayan şey hızla zayıf bir halka haline geldi. Uyarıcı tabanlı yaklaşımın muhafaza taleplerini karşılamak için ölçeklenemeyeceği açık hale geldi, ancak üst komuta çaresizce güvenilir bir yedek ihtiyacı duyuyordu. Bu talep MONOLITH programının temeli oldu.">The extreme results of Project AEGISLINE's trials proved both successful and a failure. On paper, the stimulants delivered what was promised; soldiers that could strike harder, bleed slower, and push through exhaustion far beyond human norms. When the stimulants were applied in field operations, containing ANOMALY-██████ demonstrated impressive performance compared to prior missions. Survivability rates shot up from 14% to 37%, a dramatic improvement that brought precious time and pushed back ANOMALY-██████ in several incidents. The success was short-lived though, operators rarely lasted more than a few missions. Despite surviving engagements, many were rendered permanently disabled due to muscular trauma, circulatory issues, or neurological damage brought by overexertion and the stimulants' intense drawbacks. Some suffered complete organ collapse within days of withdrawal, and others needed constant medical support to thrive. Even minor deployments left operators needing extensive recovery, often longer than the mission themselves. Fielding AEGISLINE-enhanced operators became logistically unstable. The treatments were expensive to produce, required extreme handling protocols, and their short-term effectiveness was not complimented by the long-term degradation of the soldier. Every enhanced operator was a high-value asset burning out faster than when replacements could be made. What began as a research breakthrough quickly became a weak link. It became clear that the stimulant-based approach could not scale to meet containment demands, but higher command desperately needed a reliable replacement. This demand became the foundation for the MONOLITH program.</p>
+        <p class="trans" data-en="NOTE: THIS PART IS STRICTLY SURVIVAL LORE." data-tr="NOT: BU BÖLÜM KESİNLİKLE HAYATTA KALMA LORE'SUDUR.">NOTE: THIS PART IS STRICTLY SURVIVAL LORE.</p>
+    </section>
+
+    <section id="the-monolith-program">
+        <h2 class="trans" data-en="The Monolith Program" data-tr="Monolith Programı">The Monolith Program</h2>
+        <p class="trans" data-en="The MONOLITH program was initiated as a direct replacement and evolution of the research already conducted by Project AEGISLINE. Where AEGISLINE sought to augment human capabilities through temporary chemical stimulants, the MONOLITH initiative aimed to completely restructure the human body itself through permanent biological and synthetic modifications. The program departed from reliance on temporary, pharmacological solutions by implementing extensive grafting procedures and heavy structural augmentations. Muscular tissue was surgically dissected and replaced in layers with synthetic layered compounds using ███████████, ██████, and interlacing with ███████ filaments capable of exceeding MYOSTAT-R17's performance by 189% while maintaining precision, stability and structure while under complete strain. Bone density was complimented with the new muscular enhancements, the standard human skeleton was stripped of its brittle reliance on calcium phosphate and rebuilt using a dense fusion of multi-layer graphene and ███████████. This fusion of materials - also known as 'COMPOSITE-████' was implanted directly into the marrow and coated layer by layer onto the bone. Following these enhancements, the first trials were conducted 39 hours post-procedure. Subject-OP████ was instructed to engage in striking a one-inch steel plate with full force, after two strikes, the plate was punctured completely as if it were paper without the subject's hands sustaining metacarpal or ulnar microfractures, or any type of damage at all. Subsequent tests recorded over 3,400 PSI per strike and momentary acceleration bursts surpassing 6.2 G-force. All vitals remained stable. The augmentations provided extreme force output and structural durability but did not provide any shock absorbers, load-bearing support, or momentum control. Simulated stress tests revealed the metabolic strain and mechanical inefficiency once sustained movement, evasive maneuvers, or any other multi-vector movement were introduced. The GOLIATH frame 'Ground Operations and Logistics Infantry Assault Tactical Harness' was the external solution accepted by higher command. The P(MARK-I) GOLIATH unit was the first functional prototype developed at █████,████, within an engineering wing buried beneath a decommissioned logistics depot. Initiated in 20██, the project focused on creating an external mechanical support system capable of compensating for the limitations observed in the biological augmentations." data-tr="MONOLITH programı, Project AEGISLINE tarafından zaten yürütülen araştırmanın doğrudan yedeği ve evrimi olarak başlatıldı. AEGISLINE geçici kimyasal uyarıcılar aracılığıyla insan yeteneklerini artırmayı amaçlarken, MONOLITH girişimi insan vücudunu kendisi kalıcı biyolojik ve sentetik modifikasyonlar aracılığıyla tamamen yeniden yapılandırmayı amaçladı. Program, kapsamlı greft prosedürleri ve ağır yapısal geliştirmeler uygulayarak geçici, farmakolojik çözümlere bağımlılıktan ayrıldı. Kas dokusu cerrahi olarak disseke edildi ve katmanlarda sentetik katmanlı bileşiklerle değiştirildi, ███████████, ██████ kullanarak ve tam gerilim altında hassasiyet, istikrar ve yapı korurken MYOSTAT-R17'nin performansını %189 aşabilen ███████ filamentlerle iç içe. Kemik yoğunluğu yeni kas geliştirmeleriyle tamamlandı, standart insan iskeleti kırılgan kalsiyum fosfat bağımlılığından sıyrıldı ve çok katmanlı grafen ve ███████████ yoğun bir füzyonu kullanarak yeniden inşa edildi. Malzemelerin bu füzyonu - aynı zamanda 'COMPOSITE-████' olarak bilinen - doğrudan ilik içine implante edildi ve kemik üzerine katman katman kaplandı. Bu geliştirmeleri takiben, ilk denemeler prosedürden 39 saat sonra yürütüldü. Subject-OP████ bir inç çelik plakayı tam kuvvetle vurmaya talimat verildi, iki vuruştan sonra plaka kağıt gibi tamamen delindi, deneğin elleri metakarpal veya ulnar mikro kırıklar sürdürmeden veya herhangi bir hasar olmadan. Sonraki testler vuruş başına 3.400 PSI'ı aştı ve anlık hızlanma patlamaları 6.2 G-kuvvetini aştı. Tüm hayati belirtiler stabil kaldı. Geliştirmeler aşırı kuvvet çıkışı ve yapısal dayanıklılık sağladı ancak herhangi bir şok emici, yük taşıma desteği veya momentum kontrolü sağlamadı. Simüle edilmiş stres testleri, sürekli hareket, kaçınma manevraları veya herhangi bir çok vektörlü hareket tanıtıldığında metabolik gerilimi ve mekanik verimsizliği ortaya koydu. GOLIATH çerçevesi 'Yer Operasyonları ve Lojistik Piyade Saldırı Taktik Kuşamı' üst komuta tarafından kabul edilen dış çözüm oldu. P(MARK-I) GOLIATH birimi, devre dışı bırakılmış bir lojistik depoda gömülü bir mühendislik kanadında █████,████'da geliştirilen ilk fonksiyonel prototipti. 20██'da başlatılan proje, biyolojik geliştirmelerde gözlemlenen sınırlamaları telafi edebilecek dış mekanik destek sistemi yaratmaya odaklandı.">The MONOLITH program was initiated as a direct replacement and evolution of the research already conducted by Project AEGISLINE. Where AEGISLINE sought to augment human capabilities through temporary chemical stimulants, the MONOLITH initiative aimed to completely restructure the human body itself through permanent biological and synthetic modifications. The program departed from reliance on temporary, pharmacological solutions by implementing extensive grafting procedures and heavy structural augmentations. Muscular tissue was surgically dissected and replaced in layers with synthetic layered compounds using ███████████, ██████, and interlacing with ███████ filaments capable of exceeding MYOSTAT-R17's performance by 189% while maintaining precision, stability and structure while under complete strain. Bone density was complimented with the new muscular enhancements, the standard human skeleton was stripped of its brittle reliance on calcium phosphate and rebuilt using a dense fusion of multi-layer graphene and ███████████. This fusion of materials - also known as "COMPOSITE-████" was implanted directly into the marrow and coated layer by layer onto the bone. Following these enhancements, the first trials were conducted 39 hours post-procedure. Subject-OP████ was instructed to engage in striking a one-inch steel plate with full force, after two strikes, the plate was punctured completely as if it were paper without the subject's hands sustaining metacarpal or ulnar microfractures, or any type of damage at all. Subsequent tests recorded over 3,400 PSI per strike and momentary acceleration bursts surpassing 6.2 G-force. All vitals remained stable. The augmentations provided extreme force output and structural durability but did not provide any shock absorbers, load-bearing support, or momentum control. Simulated stress tests revealed the metabolic strain and mechanical inefficiency once sustained movement, evasive maneuvers, or any other multi-vector movement were introduced. The GOLIATH frame "Ground Operations and Logistics Infantry Assault Tactical Harness" was the external solution accepted by higher command. The P(MARK-I) GOLIATH unit was the first functional prototype developed at █████,████, within an engineering wing buried beneath a decommissioned logistics depot. Initiated in 20██, the project focused on creating an external mechanical support system capable of compensating for the limitations observed in the biological augmentations.</p>
+        <p class="trans" data-en="Initial trials of the P(MARK-I) GOLIATH unit revealed significant operational challenges. The suit functioned as a cumbersome external shell, rather than an extension of the wearer's body. Users were required to exert force against the mechanical frame, resulting in rapid fatigue and impaired mobility. Early test subjects were exclusively drawn from the pool of MONOLITH biological augmentation failures; individuals seen as irrecoverable and discarded, but still useful enough for testing. Despite their augmentations, subjects outfitted with the P(MARK-I) GOLIATH unit suffered from severe physical distress, with many experiencing acute muscle strain, joint dislocation, and traumatic psychological breakdown due to the suit's resistance and lack of responsiveness. However, the unit did demonstrate significant amplification of physical strength and structural support, proving the early stages of the unit to be worth working on." data-tr="P(MARK-I) GOLIATH biriminin ilk denemeleri önemli operasyonel zorluklar ortaya koydu. Kıyafet, giyenin vücudunun uzantısı yerine hantal bir dış kabuk olarak işlev gördü. Kullanıcılar mekanik çerçeveye karşı kuvvet uygulamak zorunda kaldı, hızlı yorgunluğa ve bozulmuş harekete yol açtı. Erken test denekleri sadece MONOLITH biyolojik geliştirme başarısızlıkları havuzundan çekildi; kurtarılamaz ve atılmış olarak görülen bireyler, ancak test için hala yeterince faydalı. Geliştirmelerine rağmen, P(MARK-I) GOLIATH birimiyle donatılmış denekler ciddi fiziksel sıkıntı yaşadı, birçok kıyafetin direnci ve yanıt eksikliği nedeniyle akut kas gerginliği, eklem çıkığı ve travmatik psikolojik çöküş yaşadı. Ancak, birim fiziksel gücün önemli amplifikasyonunu ve yapısal desteği gösterdi, birimin erken aşamalarının çalışmaya değer olduğunu kanıtladı.">Initial trials of the P(MARK-I) GOLIATH unit revealed significant operational challenges. The suit functioned as a cumbersome external shell, rather than an extension of the wearer's body. Users were required to exert force against the mechanical frame, resulting in rapid fatigue and impaired mobility. Early test subjects were exclusively drawn from the pool of MONOLITH biological augmentation failures; individuals seen as irrecoverable and discarded, but still useful enough for testing. Despite their augmentations, subjects outfitted with the P(MARK-I) GOLIATH unit suffered from severe physical distress, with many experiencing acute muscle strain, joint dislocation, and traumatic psychological breakdown due to the suit's resistance and lack of responsiveness. However, the unit did demonstrate significant amplification of physical strength and structural support, proving the early stages of the unit to be worth working on.</p>
+        <p class="trans" data-en="Tests recorded strength outputs exceeding 350% of baseline in controlled lifting, pushing and pulling exercises. The data supported the potential use of the frame in various fields such as high-load logistics and combat applications. Controlled trials demonstrated the unit's capacity to move over 560 kg of dead weight across uneven terrain, stabilize under sustained recoil and apply enough torque to shear military-grade bolts. R&D was accelerated, finding a solution to the lack of mobility found in the early tests of the P(MARK-I) GOLIATH unit. A neural implant was proposed at a meeting located at █████, ████ on 20██. A series of prototype neural interfaces were developed under the designation 'Neural Interface Controller' (NIC). Early models consisted of external neural clamps and subdermal electrode arrays, applied to failed MONOLITH candidates that possessed an acceptable consciousness range." data-tr="Testler kontrollü kaldırma, itme ve çekme egzersizlerinde temel çizginin %350'sini aşan güç çıkışlarını kaydetti. Veriler, çerçevenin yüksek yük lojistiği ve savaş uygulamaları gibi çeşitli alanlarda potansiyel kullanımını destekledi. Kontrollü denemeler birimin engebeli arazide 560 kg ölü ağırlığı hareket ettirme kapasitesini, sürekli geri tepme altında stabilize etme ve askeri sınıf cıvataları kesmek için yeterli tork uygulama gösterdi. Ar-Ge hızlandı, P(MARK-I) GOLIATH biriminin erken testlerinde bulunan hareket eksikliğine çözüm buldu. Bir nöral implant, 20██'da █████, ████'da bulunan bir toplantıda önerildi. Bir dizi prototip nöral arayüz, 'Neural Interface Controller' (NIC) tanımı altında geliştirildi. Erken modeller dış nöral kelepçeler ve subdermal elektrot dizilerinden oluşuyordu, kabul edilebilir bilinç aralığına sahip başarısız MONOLITH adaylarına uygulandı.">Tests recorded strength outputs exceeding 350% of baseline in controlled lifting, pushing and pulling exercises. The data supported the potential use of the frame in various fields such as high-load logistics and combat applications. Controlled trials demonstrated the unit's capacity to move over 560 kg of dead weight across uneven terrain, stabilize under sustained recoil and apply enough torque to shear military-grade bolts. R&D was accelerated, finding a solution to the lack of mobility found in the early tests of the P(MARK-I) GOLIATH unit. A neural implant was proposed at a meeting located at █████, ████ on 20██. A series of prototype neural interfaces were developed under the designation "Neural Interface Controller" (NIC). Early models consisted of external neural clamps and subdermal electrode arrays, applied to failed MONOLITH candidates that possessed an acceptable consciousness range.</p>
+        <p class="trans" data-en="By Prototype NIC/3B, synchronization was achieved, reducing movement lag from 800 milliseconds to 280-310 milliseconds. Subject-F/OP█████, a previously paralyzed MONOLITH failure, was able to stand and walk with the P-1(MARK-I) GOLIATH unit for over four minutes before collapsing due to neural overstimulation. Despite the neurological trauma, the data collected was promising. Prototype NIC/4D introduced subdermal implants and direct implants to the cerebral cortex. For the first time, control latency dropped below 90 milliseconds, and fine motor tasks such as object manipulation, writing, and other tasks were observed. Subject-OP█████ successfully lifted a 700 kg sled, performed a 180° turn, and stood upright for 11 minutes before the neural interface burned out. The latest neural interface; NIC/V, integrated direct neural implants to the cerebellum, neocortex, and primary motor cortex, dropping control latency to 4 milliseconds, effectively being accepted as the last neural interface." data-tr="Prototip NIC/3B'ye göre, senkronizasyon sağlandı, hareket gecikmesini 800 milisaniyeden 280-310 milisaniyeye indirdi. Önceki felçli MONOLITH başarısızlığı Subject-F/OP█████, nöral aşırı uyarım nedeniyle çökmeden önce P-1(MARK-I) GOLIATH birimiyle dört dakikadan fazla ayakta durdu ve yürüdü. Nörolojik travmaya rağmen, toplanan veriler umut vericiydi. Prototip NIC/4D subdermal implantlar ve serebral kortekse doğrudan implantlar tanıttı. İlk kez, kontrol gecikmesi 90 milisaniyenin altına düştü ve nesne manipülasyonu, yazma ve diğer görevler gibi ince motor görevler gözlemlendi. Subject-OP█████ 700 kg kızak kaldırdı, 180° dönüş yaptı ve nöral arayüz yanmadan önce 11 dakika dik durdu. En son nöral arayüz; NIC/V, serebellum, neokorteks ve birincil motor kortekse doğrudan nöral implantları entegre etti, kontrol gecikmesini 4 milisaniyeye düşürdü, etkili olarak son nöral arayüz olarak kabul edildi.">By Prototype NIC/3B, synchronization was achieved, reducing movement lag from 800 milliseconds to 280-310 milliseconds. Subject-F/OP█████, a previously paralyzed MONOLITH failure, was able to stand and walk with the P-1(MARK-I) GOLIATH unit for over four minutes before collapsing due to neural overstimulation. Despite the neurological trauma, the data collected was promising. Prototype NIC/4D introduced subdermal implants and direct implants to the cerebral cortex. For the first time, control latency dropped below 90 milliseconds, and fine motor tasks such as object manipulation, writing, and other tasks were observed. Subject-OP█████ successfully lifted a 700 kg sled, performed a 180° turn, and stood upright for 11 minutes before the neural interface burned out. The latest neural interface; NIC/V, integrated direct neural implants to the cerebellum, neocortex, and primary motor cortex, dropping control latency to 4 milliseconds, effectively being accepted as the last neural interface.</p>
+        <p class="trans" data-en="This implant has been fielded to various MONOLITH operators that have been deployed, but full operational deployment of all operators did not yet occur until complete synchronization between the neural interface and the GOLIATH exoskeleton was achieved. A finalized version of the P-1(MARK-I) GOLIATH unit, designated MARK-I GOLIATH was also deployed in conjunction. It incorporated modular design principles, standardized hardpoint, allowing for the attachments of coded weapon systems and tactical equipmen---- The rest of the paper is ripped off." data-tr="Bu implant, konuşlandırılmış çeşitli MONOLITH operatörlerine sahaya sürülmüştür, ancak tüm operatörlerin tam operasyonel konuşlandırması, nöral arayüz ve GOLIATH exoskeleton arasında tam senkronizasyon sağlanana kadar henüz gerçekleşmedi. P-1(MARK-I) GOLIATH biriminin finalize edilmiş versiyonu, MARK-I GOLIATH olarak atanmış, birlikte konuşlandırıldı. Modüler tasarım ilkelerini dahil etti, standartlaştırılmış sert nokta, kodlanmış silah sistemleri ve taktik ekipman eklemelerine izin verdi---- Kağıdın geri kalanı yırtılmış.">This implant has been fielded to various MONOLITH operators that have been deployed, but full operational deployment of all operators did not yet occur until complete synchronization between the neural interface and the GOLIATH exoskeleton was achieved. A finalized version of the P-1(MARK-I) GOLIATH unit, designated MARK-I GOLIATH was also deployed in conjunction. It incorporated modular design principles, standardized hardpoint, allowing for the attachments of coded weapon systems and tactical equipmen---- The rest of the paper is ripped off.</p>
+        <p class="trans" data-en="NOTE: THIS PART IS STRICTLY SURVIVAL LORE." data-tr="NOT: BU BÖLÜM KESİNLİKLE HAYATTA KALMA LORE'SUDUR.">NOTE: THIS PART IS STRICTLY SURVIVAL LORE.</p>
+    </section>
+
+    <!-- Summary Section -->
+    <section id="summary">
+        <h2 class="trans" data-en="Lore Summary" data-tr="Lore Özeti">Lore Summary</h2>
+        <p class="trans" data-en="The lore of CHAIN [ENRAGED] unfolds a gripping tale of betrayal, supernatural horror, and human experimentation. It centers on a former soldier turned mercenary who, after a treacherous ambush, encounters the malevolent entity known as CHAIN—a deranged lumberjack possessed by an ancient, demonic mask that grants immense power and immortality, drawing from centuries of cursed souls. To confront this unstoppable anomaly, clandestine projects like AEGISLINE develop brutal stimulants to superhumanly enhance soldiers' strength, healing, and endurance, at the cost of ethics and lives. Evolving into the MONOLITH program, these efforts shift to permanent cybernetic augmentations and advanced exosuits like GOLIATH, aiming to create juggernauts capable of battling otherworldly threats, blending military sci-fi with unrelenting terror." data-tr="CHAIN [ENRAGED] lore'su, ihanet, doğaüstü korku ve insan deneyi içeren sürükleyici bir hikaye ortaya koyar. Eski bir asker olan ve paralı askere dönüşen bir kişinin, hain bir pusu sonrası, CHAIN olarak bilinen kötücül varlıkla karşılaşmasını merkez alır—yüzyılların lanetli ruhlarından güç alan antik, şeytani bir maske tarafından ele geçirilmiş deli bir oduncu, muazzam güç ve ölümsüzlük verir. Bu durdurulamaz anomalilere karşı koymak için, AEGISLINE gibi gizli projeler askerlerin gücünü, iyileşmesini ve dayanıklılığını insanüstü olarak artırmak için acımasız uyarıcılar geliştirir, etik ve hayatlar pahasına. MONOLITH programına evrilen bu çabalar, kalıcı sibernetik geliştirmelere ve GOLIATH gibi ileri exosuit'lere kayar, diğer dünyevi tehditlerle savaşabilecek juggernaut'lar yaratmayı amaçlar, askeri bilim kurguyu amansız korkuyla harmanlar.">The lore of CHAIN [ENRAGED] unfolds a gripping tale of betrayal, supernatural horror, and human experimentation. It centers on a former soldier turned mercenary who, after a treacherous ambush, encounters the malevolent entity known as CHAIN—a deranged lumberjack possessed by an ancient, demonic mask that grants immense power and immortality, drawing from centuries of cursed souls. To confront this unstoppable anomaly, clandestine projects like AEGISLINE develop brutal stimulants to superhumanly enhance soldiers' strength, healing, and endurance, at the cost of ethics and lives. Evolving into the MONOLITH program, these efforts shift to permanent cybernetic augmentations and advanced exosuits like GOLIATH, aiming to create juggernauts capable of battling otherworldly threats, blending military sci-fi with unrelenting terror.</p>
+    </section>
+
+    <!-- Translate Button -->
+    <button id="translate-btn">Translate To Turkish</button>
+
+    <script>
+        // Scroll Reveal for Sections
+        const sections = document.querySelectorAll('section');
+        const options = { threshold: 0.3 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, options);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Blood Particles
+        const particlesContainer = document.querySelector('.particles');
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 8 + 4;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.animationDuration = `${Math.random() * 15 + 10}s`;
+            particlesContainer.appendChild(particle);
+            setTimeout(() => particle.remove(), 20000);
+        }
+        setInterval(createParticle, 150);
+
+        // Translation Logic
+        let lang = 'en';
+        const btn = document.getElementById('translate-btn');
+        btn.addEventListener('click', () => {
+            lang = lang === 'en' ? 'tr' : 'en';
+            btn.innerText = lang === 'en' ? 'Translate To Turkish' : 'Translate To English';
+            document.querySelectorAll('.trans').forEach(el => {
+                el.innerText = el.dataset[lang];
+            });
+        });
+    </script>
+</body>
+</html>
